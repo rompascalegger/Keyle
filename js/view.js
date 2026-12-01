@@ -144,7 +144,7 @@
       this.coinsShown = G.run.coins; this.coinsPending = 0;
       this.lastNerves = -1;
       this.lastChain = -1;
-      this.el.shiftlbl.textContent = 'Schicht ' + S.n + (cfg.boss ? ' · Boss' : '');
+      this.el.shiftlbl.textContent = K.T('Schicht {n}', { n: S.n }) + (cfg.boss ? ' · Boss' : '');
       this.renderHUD(0);
       if (cfg.dark) this.setLight(this.W / 2, this.BH * 0.45);
       this.hideBanner();
@@ -156,7 +156,7 @@
       if (!on) { el.innerHTML = ''; return; }
       const rng = new U.RNG(777);
       const f = Object.assign(F.gen(rng), { hair: 'receding', hairColor: '#9e9e9e', glasses: 'monocle', beard: 'mustache', hat: 'bowler', hatColor: '#1d1d22', pet: null, extras: [], teeth: null });
-      el.innerHTML = F.render(f, 1, { outfit: 'inspector', shirt: '#4a4e69' }) + '<div class="scribble"></div><div class="note">Notiert.</div>';
+      el.innerHTML = F.render(f, 1, { outfit: 'inspector', shirt: '#4a4e69' }) + `<div class="scribble"></div><div class="note">${K.T('Notiert.')}</div>`;
     }
 
     // ------------------------------------------------------------ Brett
@@ -304,11 +304,11 @@
         if (g.foreign) html = `<small>${g.foreign.lang}</small><b class="fl">${U.esc(g.foreign.text)}</b>`;
         if (!g.res.seenDrop) {
           const has = this.game.s.sketches && this.game.s.sketches[g.room];
-          html += `<button class="skbtn" data-sketchbtn="${g.id}">✏️ ${has ? 'Skizze ✓' : 'Skizze'}</button>`;
+          html += `<button class="skbtn" data-sketchbtn="${g.id}">✏️ ${K.T(has ? 'Skizze ✓' : 'Skizze')}</button>`;
         }
       } else {
-        if (g.complaint) html += '<em>Reklamation!</em>';
-        else if (g.type === 'loser') html += '<em>Schlüssel weg!</em>';
+        if (g.complaint) html += `<em>${K.T('Reklamation!')}</em>`;
+        else if (g.type === 'loser') html += `<em>${K.T('Schlüssel weg!')}</em>`;
         if (g.reveal !== 'face') g.reveal = 'face';
         if (g.reveal === 'room') html += `<small>Zimmer</small><b class="num">${g.room}</b>`;
         else if (g.reveal === 'name') { cls += ' namebub'; html += `<small>Ich bin</small><b class="nm">${U.esc(g.res.first)}<br>${U.esc(g.res.last)}</b>`; }
@@ -365,7 +365,7 @@
       rec.face.innerHTML = F.render(this.faceOf(g), angry ? 5 : 0, this.faceOpts(g));
       for (let i = 0; i <= 5; i++) rec.body.classList.remove('lvl' + i);
       rec.bubble.className = 'g-bubble';
-      rec.bubble.innerHTML = angry ? '<b class="nm">Unerhört!</b>' : `<b class="nm">${U.esc(g.res.say || 'Danke!')}</b>`;
+      rec.bubble.innerHTML = angry ? `<b class="nm">${K.T('Unerhört!')}</b>` : `<b class="nm">${U.esc(g.res.say || K.T('Danke!'))}</b>`;
       rec.hand.style.display = 'none';
       rec.tag.classList.remove('show');
       rec.body.classList.add(angry ? 'nope' : 'happy');
@@ -454,7 +454,17 @@
       this.renderSide();
       const to = this.handSlotCenter(entry.keyId);
       if (from && to) this.flyKey(G.s.keys[entry.keyId], { x: from.cx, y: from.cy }, to, { hide: this.el.hand.querySelector(`[data-handkey="${entry.keyId}"] .key`), ks: 0.8 });
-      this.ftext('Zweitschlüssel ' + room, this.W / 2, this.BT + 40, 'teal');
+      this.ftext(K.T('Zweitschlüssel {n}', { n: room }), this.W / 2, this.BT + 40, 'teal');
+    }
+
+    // Nach einem Sprachwechsel: Anzeigen in der neuen Sprache aufbauen
+    relabel() {
+      const S = this.game.s;
+      this.el.shiftlbl.textContent = K.T('Schicht {n}', { n: S.n }) + (S.cfg.boss ? ' · Boss' : '');
+      this.lastChain = -1;
+      for (const rec of this.gEls.values()) if (rec.g.state === 'enter' || rec.g.state === 'wait') this.renderBubble(rec);
+      this.renderHand();
+      this.setupInspector(S.cfg.inspector);
     }
 
     // Gesichter neu zeichnen (z. B. nach einem Easter-Egg-Modus)
@@ -473,7 +483,8 @@
       if (this.sketchMode) {
         if (this.game && this.game.s && this.game.s.hand.length) this.cancelAll();
         this.hint('✏️ Wen zeichnen? Tippe einen <b>Gast mit Schlüssel</b> oder einen <b>Haken</b>.', 0);
-      } else if (this.el.banner.innerHTML.indexOf('✏️ Wen') === 0) this.hideBanner();
+        this.skBanner = true;
+      } else if (this.skBanner) { this.skBanner = false; this.hideBanner(); }
     }
 
     sketchTap(cx, cy) {
@@ -510,7 +521,7 @@
       this.skWidth = this.skWidth || 0.022;
       const el = this.el.sketch;
       el.innerHTML = `
-        <header><div><h3>Skizze</h3><div class="hint">${o.hidden ? 'für diesen Schlüssel' : 'für Schlüssel <b>' + room + '</b>'} · ${this.skFrozen ? '<b class="frz">⏸ Erste Abgabe: Die Zeit steht still</b>' : 'die Uhr läuft weiter'}</div></div><button class="x" data-sk="cancel" aria-label="Abbrechen">✕</button></header>
+        <header><div><h3>${K.T('Skizze')}</h3><div class="hint">${o.hidden ? K.T('für diesen Schlüssel') : K.T('für Schlüssel <b>{n}</b>', { n: room })} · ${this.skFrozen ? '<b class="frz">' + K.T('⏸ Erste Abgabe: Die Zeit steht still') + '</b>' : K.T('die Uhr läuft weiter')}</div></div><button class="x" data-sk="cancel" aria-label="Abbrechen">✕</button></header>
         <div class="padwrap"><canvas class="pad"></canvas><div class="padhint">Zeichne, was du dir merken willst: Frisur, Hut, Brille …</div></div>
         <div class="tools">
           <div class="colors">${PEN_COLORS.map((c) => `<button class="sw ${c === this.skColor ? 'on' : ''}" data-color="${c}" style="--c:${c}" aria-label="Farbe"></button>`).join('')}</div>
@@ -548,7 +559,7 @@
         const strokes = this.skStrokes.map((st) => ({ c: st.c, w: st.w, p: st.p.map((q) => [Math.round(q[0] * 1000) / 1000, Math.round(q[1] * 1000) / 1000]) }));
         this.game.setSketch(this.skRoom, strokes);
         if (K.eggs) K.eggs.sketchSaved(this.skRoom, strokes);
-        if (strokes.length) { A.hang(); this.toast('Skizze', 'Angeheftet an Haken ' + this.skRoom + '.', 1200); }
+        if (strokes.length) { A.hang(); this.toast('Skizze', K.T('Angeheftet an Haken {n}.', { n: this.skRoom }), 1200); }
       } else if (!silent) A.page();
       this.skDraw = null;
     }
@@ -761,7 +772,7 @@
         FX.confetti(h.x, h.y - 30, 60);
         A.confetti(); setTimeout(() => A.sigh(), 200);
         this.ftext('Erlösung!', h.x, y, 'big gold'); y -= 26;
-      } else if (d.soothed) { this.ftext('Besänftigt! Trinkgeld ×' + (this.game.has('charme') ? 5 : 3), h.x, y, 'teal'); y -= 22; }
+      } else if (d.soothed) { this.ftext(K.T('Besänftigt! Trinkgeld ×{n}', { n: this.game.has('charme') ? 5 : 3 }), h.x, y, 'teal'); y -= 22; }
       if (d.near) { this.ftext('Gerade noch!', h.x, y, 'big gold'); y -= 26; FX.sparkle(h.x, h.y, 20); }
       if (d.jackpot) {
         A.jackpot();
@@ -784,11 +795,11 @@
       if (d.cost) setTimeout(() => A.nerve(), 120);
       FX.shake(10, 0.35);
       this.flash('red');
-      this.ftext(d.saved ? 'Fehlgriff! Notizblock rettet dich' : `Fehlgriff! −${d.cost} ☕`, h.x, h.y - 40, 'big bad');
+      this.ftext(d.saved ? 'Fehlgriff! Notizblock rettet dich' : K.T('Fehlgriff! −{n} ☕', { n: d.cost }), h.x, h.y - 40, 'big bad');
       if (d.prevChain >= 3) this.ftext('Kette gerissen', this.W / 2, this.LT + 16, 'bad');
       if (this.game.s.cfg.inspector) {
         const note = this.el.inspector.querySelector('.note');
-        if (note) { note.textContent = 'Notiert. −' + d.cost; note.classList.add('show'); setTimeout(() => note.classList.remove('show'), 1600); }
+        if (note) { note.textContent = K.T('Notiert. −{n}', { n: d.cost }); note.classList.add('show'); setTimeout(() => note.classList.remove('show'), 1600); }
       }
       if (rec) this.leaveGuest(rec, true);
     }
@@ -910,7 +921,7 @@
     }
 
     ftext(text, x, y, cls) {
-      const el = U.el('div', 'ftext ' + (cls || ''), U.esc(text));
+      const el = U.el('div', 'ftext ' + (cls || ''), U.esc(K.T(text)));
       el.style.left = x + 'px'; el.style.top = y + 'px';
       this.el.floats.appendChild(el);
       setTimeout(() => el.remove(), (cls || '').includes('slow') ? 2100 : 1350);
@@ -928,7 +939,7 @@
 
     toast(title, text, ms) {
       const t = this.el.toast;
-      t.innerHTML = `<span class="t">${U.esc(title)}</span>${U.esc(text)}`;
+      t.innerHTML = `<span class="t">${U.esc(K.T(title))}</span>${U.esc(K.T(text))}`;
       t.classList.add('show');
       clearTimeout(this.toastTimer);
       this.toastTimer = setTimeout(() => t.classList.remove('show'), ms || 1800);
@@ -936,7 +947,7 @@
 
     hint(text, ms) {
       const b = this.el.banner;
-      b.innerHTML = text;
+      b.innerHTML = K.T(text);
       b.classList.add('show');
       clearTimeout(this.bannerTimer);
       if (ms !== 0) this.bannerTimer = setTimeout(() => b.classList.remove('show'), ms || 2200);
@@ -1006,14 +1017,14 @@
       let left = 0;
       if (S.cast) for (const r of S.cast) if (S.residents[r].phase < 2) left++;
       const people = S.cfg.people || 1;
-      this.el.leftlbl.textContent = '· noch ' + left + (left === 1 ? ' Gast' : ' Gäste');
+      this.el.leftlbl.textContent = K.T(left === 1 ? '· noch {n} Gast' : '· noch {n} Gäste', { n: left });
       this.el.prog.style.width = (100 * (1 - left / people)).toFixed(1) + '%';
       // Kette
       const k = Math.min(S.chain, D.CHAIN_CAP);
       const mK = 1 + (G.has('rotekarte') ? 0.2 : 0.1) * k;
       const c = this.el.chain;
       if (this.lastChain !== S.chain) {
-        c.querySelector('b').textContent = 'Kette ' + S.chain;
+        c.querySelector('b').textContent = K.T('Kette {n}', { n: S.chain });
         c.querySelector('em').textContent = '×' + mK.toFixed(1);
         c.classList.toggle('on', S.chain > 0);
         c.style.setProperty('--fl', (0.6 + Math.min(1, S.chain / 20) * 0.9).toFixed(2));
@@ -1023,7 +1034,7 @@
       // Schlange vor der Tür
       const q = S.doorQueue.length;
       this.el.queue.classList.toggle('show', q > 0);
-      if (q > 0) this.el.queue.textContent = 'Vor der Tür: ' + q;
+      if (q > 0) this.el.queue.textContent = K.T('Vor der Tür: {n}', { n: q });
       // Uhr in der Lobby
       const mins = S.time;
       this.el.clockM.setAttribute('transform', `rotate(${(mins * 6) % 360} 20 20)`);
@@ -1059,7 +1070,7 @@
         const hi = hookOf(g.room);
         if (hi >= 0) this.hookEls[hi].classList.add('tut');
         if (!inHand) rec.hand.classList.add('tut');
-        this.hint(`Gast gibt ab: Schlüssel an Haken <b>${g.room}</b> ziehen. Merk dir das Gesicht – oder tippe <b>✏️ Skizze</b>, dann steht die Zeit still.`, 0);
+        this.hint(K.T('Gast gibt ab: Schlüssel an Haken <b>{n}</b> ziehen. Merk dir das Gesicht – oder tippe <b>✏️ Skizze</b>, dann steht die Zeit still.', { n: g.room }), 0);
       } else {
         rec.bubble.classList.add('tut');
         this.hint('Dieser Gast will seinen Schlüssel zurück. <b>Wer war das?</b> Zieh den richtigen Schlüssel vom Brett zu ihm.', 0);

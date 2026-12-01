@@ -354,7 +354,7 @@ svg.face .vein { animation: veinPulse .45s ease-in-out infinite alternate; }
   transform-origin: 50% 0;
 }
 .board::before {
-  content: 'SCHLÜSSEL'; position: absolute; left: 50%; top: 4px; transform: translateX(-50%);
+  content: var(--plaque, 'SCHLÜSSEL'); position: absolute; left: 50%; top: 4px; transform: translateX(-50%);
   font: 800 7.5px/1 var(--font-ui); letter-spacing: .35em; color: #3a2508;
   background: linear-gradient(#f6d58a, #c99a3e); padding: 2px 6px 2px 9px; border-radius: 2px;
   box-shadow: 0 1px 0 rgba(0,0,0,.4);
@@ -1040,3 +1040,10 @@ body.m-golden .logo h1 .le { color: #fff1b8; text-shadow: 0 0 6px #f4c430, 0 0 1
 .sketch .hint .frz { color: #2a7a5a; }
 #stage.frozen #lobby, #stage.frozen #gui { filter: saturate(.55) brightness(.92); }
 #stage.frozen #lobby .lobby-bg .clock { animation: pop .6s ease-in-out infinite alternate; }
+
+/* Sprachschalter DE / EN */
+.langsw { position: absolute; top: 12px; right: 12px; z-index: 5; display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(13,14,26,.7); box-shadow: inset 0 0 0 1px rgba(232,184,90,.45); }
+.langsw.inline { position: static; }
+.langsw button { border: 0; border-radius: 999px; padding: 5px 11px; background: none; color: var(--brass-l); font: 800 11px var(--font-ui); letter-spacing: .08em; cursor: pointer; }
+.langsw button.on { background: var(--brass); color: #2b1a10; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.title-screen > .langsw { position: absolute; top: 12px; right: 12px; z-index: 6; }

@@ -159,26 +159,28 @@
     return ['group', 'inspector', 'band'][cycle];
   };
 
+  D.NEWS = {
+    1: ['Willkommen zur Nachtschicht.', 'Wer seinen Schlüssel zurückwill, sagt weder Zimmer noch Namen. Er hat ihn vorher bei dir abgegeben: Merk dir die Gesichter!', '✏️ Bei der ersten Abgabe eines Gastes: Skizze antippen – die Zeit steht still, während du zeichnest.'],
+    2: ['Entspannte Gäste 🍹 lassen sich Zeit (Wut ×0.7).'],
+    3: ['Das Gästebuch kennt Namen und Zimmer – und deine Skizzen.', '12 Haken.'],
+    4: ['Eilige Gäste ⚡ (Wut ×1.5, doppeltes Trinkgeld).', 'Touristen 📷 nennen ihr Zimmer in einer Fremdsprache.'],
+    5: ['Reisegruppe 🚩: Die Wut des Schlimmsten gilt für alle.', '16 Haken.'],
+    6: ['Plauderer 💬 blockieren den Tresen: wegwischen!'],
+    7: ['Blinde Haken: Die Beschriftung verblasst.', 'Falsch Aufgehängtes bleibt jetzt hängen.', '24 Haken.'],
+    8: ['Zwillinge und ähnliche Zimmernummern (213 und 231).'],
+    9: ['Das Telefon klingelt. Abnehmen!', 'Kinder 🧸 vertauschen Schlüssel am Brett.'],
+    10: ['Hotelinspektor 📓: Fehler kosten 2 Nerven.', '32 Haken.'],
+    11: ['Promis ⭐ zeigen nur ihr Gesicht (Fehler kosten 2 Nerven).', 'Ab jetzt: jede Schicht ein Zufalls-Mutator.'],
+  };
+
   D.shiftNews = function (s, cfg) {
-    const news = {
-      1: ['Willkommen zur Nachtschicht.', 'Wer seinen Schlüssel zurückwill, sagt weder Zimmer noch Namen. Er hat ihn vorher bei dir abgegeben: Merk dir die Gesichter!', '✏️ Bei der ersten Abgabe eines Gastes: Skizze antippen – die Zeit steht still, während du zeichnest.'],
-      2: ['Entspannte Gäste 🍹 lassen sich Zeit (Wut ×0.7).'],
-      3: ['Das Gästebuch kennt Namen und Zimmer – und deine Skizzen.', '12 Haken.'],
-      4: ['Eilige Gäste ⚡ (Wut ×1.5, doppeltes Trinkgeld).', 'Touristen 📷 nennen ihr Zimmer in einer Fremdsprache.'],
-      5: ['Reisegruppe 🚩: Die Wut des Schlimmsten gilt für alle.', '16 Haken.'],
-      6: ['Plauderer 💬 blockieren den Tresen: wegwischen!'],
-      7: ['Blinde Haken: Die Beschriftung verblasst.', 'Falsch Aufgehängtes bleibt jetzt hängen.', '24 Haken.'],
-      8: ['Zwillinge und ähnliche Zimmernummern (213 und 231).'],
-      9: ['Das Telefon klingelt. Abnehmen!', 'Kinder 🧸 vertauschen Schlüssel am Brett.'],
-      10: ['Hotelinspektor 📓: Fehler kosten 2 Nerven.', '32 Haken.'],
-      11: ['Promis ⭐ zeigen nur ihr Gesicht (Fehler kosten 2 Nerven).', 'Ab jetzt: jede Schicht ein Zufalls-Mutator.'],
-    };
-    let lines = (news[s] || []).slice();
-    if (s > 11 && !cfg.boss) lines = ['Alle Gästetypen mischen sich frei.'];
-    if (s > 10 && cfg.boss === 'group') lines = ['Reisegruppen 🚩: Die Wut des Schlimmsten gilt für alle.'];
-    if (cfg.boss === 'band') lines = ['Rockband 🎸: laut, eilig, ansteckend.'];
-    if (s > 10 && cfg.boss === 'inspector') lines = ['Hotelinspektor 📓: Fehler kosten 2 Nerven.'];
-    if (cfg.inspector && cfg.boss !== 'inspector') lines.push('Der Hotelinspektor 📓 schaut zu.');
+    const T = K.T || ((x) => x);
+    let lines = (D.NEWS[s] || []).slice();
+    if (s > 11 && !cfg.boss) lines = [T('Alle Gästetypen mischen sich frei.')];
+    if (s > 10 && cfg.boss === 'group') lines = [T('Reisegruppen 🚩: Die Wut des Schlimmsten gilt für alle.')];
+    if (cfg.boss === 'band') lines = [T('Rockband 🎸: laut, eilig, ansteckend.')];
+    if (s > 10 && cfg.boss === 'inspector') lines = [T('Hotelinspektor 📓: Fehler kosten 2 Nerven.')];
+    if (cfg.inspector && cfg.boss !== 'inspector') lines.push(T('Der Hotelinspektor 📓 schaut zu.'));
     return lines;
   };
 
@@ -216,6 +218,18 @@
   const IT_H = ['', 'cento', 'duecento', 'trecento', 'quattrocento', 'cinquecento', 'seicento', 'settecento', 'ottocento', 'novecento'];
   const ES_H = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
 
+  const DE1 = ['', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn',
+    'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
+  const DE10 = ['', '', 'zwanzig', 'dreissig'];
+  function deTwo(n) {
+    if (n < 20) return DE1[n];
+    const o = n % 10, t = DE10[Math.floor(n / 10)];
+    return o ? (o === 1 ? 'ein' : DE1[o]) + 'und' + t : t;
+  }
+  function deNum(room) {
+    const h = Math.floor(room / 100), t = room % 100;
+    return (h === 1 ? 'hundert' : DE1[h] + 'hundert') + (t ? deTwo(t) : '');
+  }
   function enTwo(n) { return n < 20 ? EN[n] : ENT[Math.floor(n / 10)] + (n % 10 ? '-' + EN[n % 10] : ''); }
   function roman(n) {
     const m = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
@@ -226,7 +240,9 @@
   D.foreign = function (room, rng) {
     const h = Math.floor(room / 100), t = room % 100;
     const langs = [
-      () => ({ lang: 'EN', text: EN[h] + (t === 0 ? ' hundred' : t < 10 ? '-oh-' + EN[t] : '-' + enTwo(t)) }),
+      () => (K.i18n && K.i18n.lang === 'en'
+        ? { lang: 'DE', text: deNum(room) }
+        : { lang: 'EN', text: EN[h] + (t === 0 ? ' hundred' : t < 10 ? '-oh-' + EN[t] : '-' + enTwo(t)) }),
       () => ({ lang: 'FR', text: (h === 1 ? 'cent' : FR[h] + ' cent') + (t ? ' ' + FR[t] : '') }),
       () => ({ lang: 'IT', text: IT_H[h] + (t ? IT[t] : '') }),
       () => ({ lang: 'ES', text: (h === 1 && t === 0 ? 'cien' : ES_H[h]) + (t ? ' ' + ES[t] : '') }),
@@ -372,25 +388,26 @@
 
   // ---------- Zeugnis ----------
   D.zeugnis = function (st, run) {
+    const T = K.T || ((x) => x);
     const lines = [];
     const avg = st.served ? st.totalX / st.served : 99;
-    if (st.served === 0) lines.push('Sie haben während Ihrer gesamten Anstellung keinen einzigen Gast bedient. Das ist auf seine Art beeindruckend.');
-    else if (avg <= 3 && st.errors <= 1) lines.push('Sie waren schnell, präzise und beinahe unheimlich freundlich.');
-    else if (avg <= 4 && st.errors >= 3) lines.push('Sie waren schnell, aber nicht immer richtig.');
-    else if (avg > 8) lines.push('Sie waren freundlich, aber langsam.');
-    else if (st.errors >= 4) lines.push('Sie haben Schlüssel mit grosser Leidenschaft verwechselt.');
-    else lines.push('Sie haben sich stets bemüht.');
+    if (st.served === 0) lines.push(T('Sie haben während Ihrer gesamten Anstellung keinen einzigen Gast bedient. Das ist auf seine Art beeindruckend.'));
+    else if (avg <= 3 && st.errors <= 1) lines.push(T('Sie waren schnell, präzise und beinahe unheimlich freundlich.'));
+    else if (avg <= 4 && st.errors >= 3) lines.push(T('Sie waren schnell, aber nicht immer richtig.'));
+    else if (avg > 8) lines.push(T('Sie waren freundlich, aber langsam.'));
+    else if (st.errors >= 4) lines.push(T('Sie haben Schlüssel mit grosser Leidenschaft verwechselt.'));
+    else lines.push(T('Sie haben sich stets bemüht.'));
 
-    if (st.bestChain >= 15) lines.push(`Ihre Kette von ${st.bestChain} Bedienungen wird im Personalraum noch lange besungen.`);
-    else if (st.bestChain >= 8) lines.push(`Eine Kette von ${st.bestChain} – die Lobby hat kurz geschwiegen.`);
-    if (st.eruptions >= 3) lines.push(`Sie haben ${st.eruptions} Eruptionen überlebt. Die Lobby nicht.`);
-    else if (st.eruptions === 0 && st.served > 10) lines.push('Kein einziger Gast ist explodiert. Das Reinigungsteam dankt.');
-    if (st.angriestRoom) lines.push(`Der Gast aus Zimmer ${st.angriestRoom} lässt ausrichten, er sei immer noch wütend.`);
-    if (st.bookOpens >= 8) lines.push('Ihr Verhältnis zum Gästebuch war innig.');
-    if (st.saves >= 2) lines.push(`${st.saves}× haben Sie Gäste in letzter Sekunde gerettet. Gerade noch!`);
-    if (st.blitz >= 10) lines.push(`${st.blitz}× BLITZ. Man munkelt, Sie hätten keine Hände, sondern Haken.`);
-    if (st.phone >= 3) lines.push('Am Telefon waren Sie stets geduldig mit Zimmern, die singen.');
-    lines.push('Wir wünschen Ihnen für Ihre Zukunft alles Gute, idealerweise woanders.');
+    if (st.bestChain >= 15) lines.push(T('Ihre Kette von {n} Bedienungen wird im Personalraum noch lange besungen.', { n: st.bestChain }));
+    else if (st.bestChain >= 8) lines.push(T('Eine Kette von {n} – die Lobby hat kurz geschwiegen.', { n: st.bestChain }));
+    if (st.eruptions >= 3) lines.push(T('Sie haben {n} Eruptionen überlebt. Die Lobby nicht.', { n: st.eruptions }));
+    else if (st.eruptions === 0 && st.served > 10) lines.push(T('Kein einziger Gast ist explodiert. Das Reinigungsteam dankt.'));
+    if (st.angriestRoom) lines.push(T('Der Gast aus Zimmer {n} lässt ausrichten, er sei immer noch wütend.', { n: st.angriestRoom }));
+    if (st.bookOpens >= 8) lines.push(T('Ihr Verhältnis zum Gästebuch war innig.'));
+    if (st.saves >= 2) lines.push(T('{n}× haben Sie Gäste in letzter Sekunde gerettet. Gerade noch!', { n: st.saves }));
+    if (st.blitz >= 10) lines.push(T('{n}× BLITZ. Man munkelt, Sie hätten keine Hände, sondern Haken.', { n: st.blitz }));
+    if (st.phone >= 3) lines.push(T('Am Telefon waren Sie stets geduldig mit Zimmern, die singen.'));
+    lines.push(T('Wir wünschen Ihnen für Ihre Zukunft alles Gute, idealerweise woanders.'));
 
     // Schweizer Schulnote 1–6
     let g = 3 + Math.min(1.5, (run.shift - 1) * 0.25) + (avg < 4 ? 0.5 : avg < 7 ? 0.25 : 0) - Math.min(1.5, st.errors * 0.15) + Math.min(0.5, st.bestChain * 0.03);

@@ -27,7 +27,7 @@
   // ---------------------------------------------------------------- Hilfen für Effekte
   function toast(title, text, ms) {
     const v = K.app && K.app.view;
-    if (v) v.toast(title, text, ms || 2400);
+    if (v) v.toast(K.T(title), K.T(text), ms || 2400);
   }
   function flashColor(col) {
     const f = document.getElementById('flash');
@@ -64,34 +64,34 @@
   });
   code('DISCO', 'c_disco', '🕺', 'Saturday Night Lobby', 'Discolicht im ganzen Hotel. Nochmal tippen schaltet es aus.', 'Tanzen unter der Kugel.', () => { toggleMode('disco'); FX.emojiRain(['🕺', '💃', '✨'], 26); });
   code('FONDUE', 'c_fondue', '🧀', 'Caquelon-Alarm', 'Es regnet Käse. Die Brezel-Fraktion ist empört.', 'Geschmolzener Käse im Topf.', () => FX.emojiRain(['🧀', '🥖'], 42));
-  code('KAFFEE', 'c_kaffee', '☕', 'Koffeinspiegel', 'Kaffee für alle! Die Nerven danken es nicht.', 'Wovon deine Nerven leben.', () => { FX.emojiRain('☕', 32); A.sigh(); });
+  code(['KAFFEE', 'COFFEE'], 'c_kaffee', '☕', 'Koffeinspiegel', 'Kaffee für alle! Die Nerven danken es nicht.', 'Wovon deine Nerven leben.', () => { FX.emojiRain('☕', 32); A.sigh(); });
   code('777', 'c_777', '🎰', 'Glücksspirale', 'Die Walzen drehen durch. Leider ohne Auszahlung.', 'Die Jackpot-Nummer.', () => { FX.glyphRain(['7'], '#ffd700', 90); A.jackpot(); });
-  code('KOPFSTAND', 'c_flip', '🙃', 'Kopfstand', 'Das ganze Hotel steht kurz kopf.', 'Eine Turnübung, Hotelversion.', () => stageAnim('flipit', 2600));
-  code('SPIEGEL', 'c_mirror', '↔️', 'Spiegelkabinett', 'Alles kurz seitenverkehrt. Gut, dass die Schlüssel Nummern haben.', 'Hängt im Badezimmer.', () => stageAnim('mirrorit', 2600));
-  code('SCHNEE', 'c_snow', '❄️', 'Winterzauber', 'Es schneit in der Lobby. Nochmal tippen: aus.', 'Weiss, kalt, fällt vom Himmel.', () => toggleMode('snow'));
-  code('GEWITTER', 'c_storm', '⛈️', 'Unwetter', 'Donner über dem Grand Hotel. Der Strom hält. Diesmal.', 'Blitz und Donner.', () => { A.thunder(); flashColor('#ffffff'); FX.emojiRain(['💧'], 60, { g: 300 }); });
-  code('HALLO', 'c_hallo', '👋', 'Höflichkeit', 'Das Hotel grüsst zurück: Grüezi!', 'Was ungeduldige Gäste rufen.', () => { FX.emojiRain('👋', 24); toast('Grüezi!', 'Das Hotel grüsst zurück.'); });
+  code(['KOPFSTAND', 'HEADSTAND'], 'c_flip', '🙃', 'Kopfstand', 'Das ganze Hotel steht kurz kopf.', 'Eine Turnübung, Hotelversion.', () => stageAnim('flipit', 2600));
+  code(['SPIEGEL', 'MIRROR'], 'c_mirror', '↔️', 'Spiegelkabinett', 'Alles kurz seitenverkehrt. Gut, dass die Schlüssel Nummern haben.', 'Hängt im Badezimmer.', () => stageAnim('mirrorit', 2600));
+  code(['SCHNEE', 'SNOW'], 'c_snow', '❄️', 'Winterzauber', 'Es schneit in der Lobby. Nochmal tippen: aus.', 'Weiss, kalt, fällt vom Himmel.', () => toggleMode('snow'));
+  code(['GEWITTER', 'THUNDER'], 'c_storm', '⛈️', 'Unwetter', 'Donner über dem Grand Hotel. Der Strom hält. Diesmal.', 'Blitz und Donner.', () => { A.thunder(); flashColor('#ffffff'); FX.emojiRain(['💧'], 60, { g: 300 }); });
+  code(['HALLO', 'HELLO'], 'c_hallo', '👋', 'Höflichkeit', 'Das Hotel grüsst zurück: Grüezi!', 'Was ungeduldige Gäste rufen.', () => { FX.emojiRain('👋', 24); toast('Grüezi!', 'Das Hotel grüsst zurück.'); });
   code(['BUENZLI', 'BÜNZLI'], 'c_buenzli', '🎩', 'Der Direktor', 'H. Bünzli lässt ausrichten: «Weiterarbeiten.»', 'Wer unterschreibt die Kündigungen?', () => { toast('Direktion', '«Weiterarbeiten.» – H. Bünzli', 2600); A.slam(); });
-  code('GEIST', 'c_ghost', '👻', 'Spukschloss', 'Ein Geist schwebt durchs Hotel. Buuuh.', 'Was in Zimmer 237 wohnt.', () => { FX.emojiFly('👻', H() * 0.3, 50, 150); A.boo(); });
-  code('MIAU', 'c_cat', '🐈', 'Hotelkatze', 'Die Hotelkatze macht ihre Runde.', 'Was eine Katze sagt.', () => { FX.emojiFly('🐈', H() * 0.42, 42, 120, -1); A.meow(); });
-  code('QUAK', 'c_duck', '🦆', 'Entenalarm', 'Gummienten von oben!', 'Was eine Ente sagt.', () => { FX.emojiRain('🦆', 36); A.quack(); });
+  code(['GEIST', 'GHOST'], 'c_ghost', '👻', 'Spukschloss', 'Ein Geist schwebt durchs Hotel. Buuuh.', 'Was in Zimmer 237 wohnt.', () => { FX.emojiFly('👻', H() * 0.3, 50, 150); A.boo(); });
+  code(['MIAU', 'MEOW'], 'c_cat', '🐈', 'Hotelkatze', 'Die Hotelkatze macht ihre Runde.', 'Was eine Katze sagt.', () => { FX.emojiFly('🐈', H() * 0.42, 42, 120, -1); A.meow(); });
+  code(['QUAK', 'QUACK'], 'c_duck', '🦆', 'Entenalarm', 'Gummienten von oben!', 'Was eine Ente sagt.', () => { FX.emojiRain('🦆', 36); A.quack(); });
   code('GOLD', 'c_gold', '🥇', 'Goldene Schlüssel', 'Alle Schlüssel glänzen golden. Nochmal tippen: aus.', 'Das edelste Metall.', () => toggleMode('gold'));
   code('BIGHEAD', 'c_bighead', '🎈', 'Grosskopf', 'Alle Gäste haben riesige Köpfe. Ein Klassiker. Nochmal: aus.', 'Ein Cheat aus alten Videospielen.', () => toggleMode('bighead'));
   code('MINI', 'c_mini', '🐜', 'Liliput', 'Winzige Gäste. Nochmal tippen: aus.', 'Das Gegenteil von gross.', () => toggleMode('mini'));
   code('MATRIX', 'c_matrix', '💊', 'Es gibt keinen Schlüssel', 'Grüner Zeichenregen. Rot oder blau?', 'Ein Film über Code und Löffel.', () => FX.glyphRain('ｱｲｳｴｵｶｷｸｹｺ0123456789'.split(''), '#39ff88', 130));
-  code('LIEBE', 'c_love', '💘', 'Romantik', 'Herzen überall. Die Lobby errötet.', 'Was alle suchen.', () => FX.emojiRain(['❤️', '💖', '💘'], 40));
+  code(['LIEBE', 'LOVE'], 'c_love', '💘', 'Romantik', 'Herzen überall. Die Lobby errötet.', 'Was alle suchen.', () => FX.emojiRain(['❤️', '💖', '💘'], 40));
   code('ARRR', 'c_pirate', '☠️', 'Piratenhotel', 'Alle Gäste tragen Augenklappe. Nochmal: aus.', 'Was Piraten sagen.', () => toggleMode('pirate'));
   code('PARTY', 'c_party', '🎉', 'Partyzeit', 'Partyhüte für alle! Nochmal: aus.', 'Feiern auf Englisch.', () => { toggleMode('party'); FX.confetti(W() / 2, H() / 2, 100); });
-  code('SCHWEIZ', 'c_swiss', '⛰️', 'Hopp Schwiiz', 'Fahnen und Alphorn. Das Hotel ist patriotisch.', 'Das Land der Schlüsselbretter.', () => { FX.swissRain(34); A.alphorn(); });
-  code('JODEL', 'c_yodel', '🏔️', 'Holdrio', 'Ein Jodel hallt durchs Treppenhaus.', 'Alpiner Gesang.', () => { A.yodel(); toast('Treppenhaus', 'Holdrio-di-ri-di!', 2000); });
+  code(['SCHWEIZ', 'SWISS'], 'c_swiss', '⛰️', 'Hopp Schwiiz', 'Fahnen und Alphorn. Das Hotel ist patriotisch.', 'Das Land der Schlüsselbretter.', () => { FX.swissRain(34); A.alphorn(); });
+  code(['JODEL', 'YODEL'], 'c_yodel', '🏔️', 'Holdrio', 'Ein Jodel hallt durchs Treppenhaus.', 'Alpiner Gesang.', () => { A.yodel(); toast('Treppenhaus', 'Holdrio-di-ri-di!', 2000); });
   code('IDDQD', 'c_iddqd', '😇', 'Gottmodus', 'Gottmodus? Nicht in diesem Hotel.', 'Ein uralter Code für Unverwundbarkeit.', () => toast('Rezeption', 'Gottmodus? Nicht in diesem Hotel.', 2400));
   code('XYZZY', 'c_xyzzy', '🕳️', 'Zauberwort', 'Nichts passiert. Oder doch?', 'Ein Zauberwort aus einer Höhle.', () => toast('…', 'Nichts passiert.', 1800));
   code('42', 'c_42', '🌌', 'Die Antwort', 'Die Antwort auf alles. Die Frage war: Welches Zimmer?', 'Die Antwort auf das Leben, das Universum …', () => toast('Deep Thought', 'Die Antwort ist 42. Die Frage war: Welches Zimmer?', 2600));
-  code('SESAM', 'c_sesam', '🚪', 'Sesam, öffne dich', 'Die Drehtür dreht sich von selbst.', 'Was Ali Baba sagt.', () => { spinDoor(2400); FX.sparkle(W() / 2, H() * 0.18, 30); A.door(); });
-  code('MOND', 'c_moon', '🌕', 'Mondsüchtig', 'Der Mond grüsst zurück.', 'Er scheint durchs Fenster.', () => FX.emojiRain(['🌙', '🌕', '⭐'], 30));
-  code('HILFE', 'c_help', '🆘', 'Notruf', 'Ruhig atmen. Schlüssel an den Haken. Weitermachen.', 'Was man in Not ruft.', () => toast('Notruf', 'Ruhig atmen. Schlüssel an den Haken. Weitermachen.', 2600));
+  code(['SESAM', 'SESAME'], 'c_sesam', '🚪', 'Sesam, öffne dich', 'Die Drehtür dreht sich von selbst.', 'Was Ali Baba sagt.', () => { spinDoor(2400); FX.sparkle(W() / 2, H() * 0.18, 30); A.door(); });
+  code(['MOND', 'MOON'], 'c_moon', '🌕', 'Mondsüchtig', 'Der Mond grüsst zurück.', 'Er scheint durchs Fenster.', () => FX.emojiRain(['🌙', '🌕', '⭐'], 30));
+  code(['HILFE', 'HELP'], 'c_help', '🆘', 'Notruf', 'Ruhig atmen. Schlüssel an den Haken. Weitermachen.', 'Was man in Not ruft.', () => toast('Notruf', 'Ruhig atmen. Schlüssel an den Haken. Weitermachen.', 2600));
   code('PIZZA', 'c_pizza', '🍕', 'Zimmerservice', 'Pizza für die ganze Lobby.', 'Bestellt nachts jeder.', () => FX.emojiRain('🍕', 32));
-  code('SCHLAF', 'c_sleep', '💤', 'Nachtruhe', 'Zzz … alle gähnen. Auch du.', 'Was Gäste nachts eigentlich tun sollten.', () => { FX.emojiRain('💤', 30); A.sigh(); });
+  code(['SCHLAF', 'SLEEP'], 'c_sleep', '💤', 'Nachtruhe', 'Zzz … alle gähnen. Auch du.', 'Was Gäste nachts eigentlich tun sollten.', () => { FX.emojiRain('💤', 30); A.sigh(); });
   def('code', 'konami', '🎮', 'Hoch, hoch, runter, runter …', 'Retro-Modus! Nochmal eingeben: aus.', '↑ ↑ ↓ ↓ ← → ← → …');
 
   // ---------------------------------------------------------------- Klick-Geheimnisse

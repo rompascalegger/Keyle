@@ -59,7 +59,8 @@ window.K = window.K || {};
     // Schweizer Zahlenformat: 12'450
     fmt(n) {
       n = Math.floor(n);
-      const s = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+      const sep = K.i18n && K.i18n.lang === 'en' ? ',' : '’';
+      const s = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, sep);
       return (n < 0 ? '-' : '') + s;
     },
     fmtSec(x) { return x.toFixed(1).replace('.', '.') + ' s'; },

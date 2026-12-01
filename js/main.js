@@ -30,6 +30,8 @@
       window.addEventListener('pointerdown', unlock, { once: true });
       window.addEventListener('keydown', unlock, { once: true });
       K.eggs.init();
+      K.i18n.set(K.i18n.detect(), true);
+      K.i18n.watch(['screens', 'book', 'sketch', 'chat', 'hand', 'side']);
       K.screens.title(this);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.layout());
       requestAnimationFrame((t) => this.frame(t));

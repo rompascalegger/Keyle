@@ -129,7 +129,7 @@
           const P = personas[pi++];
           const face = Object.assign(F.gen(rng), { pet: null, teeth: null, lip: null, ear: null, extras: [], kid: false, celeb: false }, P.face);
           if (P.face.extras) face.extras = P.face.extras.slice();
-          res = { room, first: P.first, last: P.last, quirk: P.quirk, say: P.say, face, celeb: false, kid: false, sig: true };
+          res = { room, first: P.first, last: P.last, quirk: P.quirk, say: P.say, face, celeb: false, kid: false, sig: true, pi: D.PERSONAS.indexOf(P) };
           usedLast.add(P.last);
         } else {
           let last = rng.pick(D.LAST), tries = 0;
@@ -138,7 +138,8 @@
           const celeb = celebOk && rng.chance(0.12);
           const kid = !celeb && kidOk && rng.chance(0.12);
           res = { room, first: rng.pick(D.FIRST), last, quirk: rng.pick(D.QUIRKS), say: rng.pick(D.SAYS), face: F.gen(rng, { celeb, kid }), celeb, kid };
-          if (celeb) res.quirk = 'Promi. Möchte nicht erkannt werden. Bitte trotzdem erkennen.';
+          res.qi = D.QUIRKS.indexOf(res.quirk); res.si = D.SAYS.indexOf(res.say);
+          if (celeb) { res.qkey = 'Promi. Möchte nicht erkannt werden. Bitte trotzdem erkennen.'; res.quirk = K.T(res.qkey); }
         }
         res.keyId = null; res.seenDrop = false; res.backAt = 0;
         S.residents[room] = res;
@@ -170,7 +171,8 @@
           rb.first = ra.sig ? rng.pick(D.FIRST) : rb.first;
           rb.last = ra.last;
           rb.face = F.twin(ra.face, rng);
-          rb.quirk = 'Zwilling. Findet das selbst verwirrend.';
+          rb.qkey = 'Zwilling. Findet das selbst verwirrend.';
+          rb.quirk = K.T(rb.qkey);
           ra.twin = rb.twin = true;
         }
       }

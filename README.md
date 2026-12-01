@@ -1,5 +1,7 @@
 # Keyle – Der Nachtportier
 
+*Deutsch und English: Umschalter **DE / EN** oben rechts auf dem Titelbildschirm oder in den Optionen. The game is fully playable in English – switch with **DE / EN** at the top right of the title screen.*
+
 Ein Browser-Roguelike mit Arcade-Puzzle-Kern. Du bist Nachtportier an einer Hotelrezeption:
 Gäste geben ihren Schlüssel ab, wenn sie rausgehen, und wollen ihn zurück, wenn sie wiederkommen.
 Jeder Gast ist sein eigener Timer – er wird mit jeder Sekunde wütender, läuft aber nie davon.
@@ -49,6 +51,7 @@ Nach Änderungen die Versionsnummer `?v=` in `index.html` erhöhen, damit Browse
 | `js/screens.js` | Titel, Intro, Auszählung, Pausenraum, Kündigung, Hotel-Ausbau, Optionen |
 | `js/faces.js` | Prozedurale Gesichter |
 | `js/eggs.js` | Easter Eggs, Fundmeldungen, Modi |
+| `js/i18n.js` | Deutsch/Englisch: Wörterbuch, englische Spieldaten, Sprachumschaltung |
 | `js/audio.js` | Synthetisierte Effekte und Musik |
 | `js/fx.js` | Partikel und Wackeln |
 

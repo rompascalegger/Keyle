@@ -79,6 +79,7 @@
       const cls = D.CLASSES[(last.cls || 1) - 1];
       const dailyBest = d.daily[U.todayKey()];
       el.innerHTML = `
+        <div class="langsw" role="group" aria-label="Sprache"><button data-act="lang" data-l="de" class="${K.i18n.lang === 'de' ? 'on' : ''}">DE</button><button data-act="lang" data-l="en" class="${K.i18n.lang === 'en' ? 'on' : ''}">EN</button></div>
         <div class="stars-bg"></div>
         <div class="facade">${facadeHTML(9)}</div>
         <div class="logo">
@@ -141,6 +142,7 @@
       start,
       meta: () => Sc.meta(app, () => Sc.title(app)),
       eggs: () => Sc.eggs(app, () => Sc.title(app)),
+      lang: (b) => { K.i18n.set(b.dataset.l); render(); },
       howto: () => Sc.howto(app, () => Sc.title(app)),
       options: () => Sc.options(app, () => Sc.title(app)),
     });
@@ -156,16 +158,17 @@
     const el = show('solid', `
       <div class="kicker">So geht's</div>
       <h2>Die Nachtschicht</h2>
-      <div class="howto">
-        <div class="step" style="--i:0"><div class="ill">${key(204)}</div><div class="tx"><b>Abgabe:</b> Gäste mit erhobenem Schlüssel gehen raus. Zieh den Schlüssel an den <b>Haken mit derselben Nummer</b>.</div></div>
-        <div class="step" style="--i:1"><div class="ill">${F.render(f1, 0, {})}</div><div class="tx"><b>Rückgabe:</b> Wer seinen Schlüssel zurückwill, hat ihn vorher bei dir <b>abgegeben</b>. Zieh ihn <b>vom Brett zum Gast</b>. Antippen geht auch: erst Schlüssel, dann Ziel.</div></div>
-        <div class="step" style="--i:1.5"><div class="ill">✏️</div><div class="tx"><b>Gesichter merken:</b> Wer seinen Schlüssel zurückwill, nennt weder Zimmer noch Namen – nur das Gesicht zählt. Bei der <b>ersten Abgabe</b> eines Gastes: <b>✏️ Skizze</b> antippen, dann <b>steht die Zeit still</b>, während du zeichnest. Die Skizze hängt danach am Haken.</div></div>
-        <div class="step" style="--i:2"><div class="ill">${F.render(f2, 3, {})}</div><div class="tx"><b>Jeder Gast ist ein Timer.</b> Er wird langsam wütender, läuft aber nie weg. Nach gut einer Minute explodiert er: <b>−1 Nerv</b> ☕.</div></div>
-        <div class="step" style="--i:3"><div class="ill">⚡</div><div class="tx"><b>Punkte = 1000 ÷ Wartezeit.</b> Die ersten Sekunden zählen fast alles. Bedienungen bis 5 s bauen die <b>Kette</b> auf: BLITZ, FLOTT, OK, ZÄH.</div></div>
-        <div class="step" style="--i:4"><div class="ill">${F.render(f3, 5, {})}</div><div class="tx"><b>Fehlgriff:</b> falscher Schlüssel = −1 Nerv, und der Gast kommt reklamieren. Bei 0 Nerven bist du gekündigt.</div></div>
-        <div class="step" style="--i:5"><div class="ill">📖</div><div class="tx">Ab Schicht 3 nennen Gäste nur noch Namen, später nur ihr Gesicht: Das <b>Gästebuch</b> hilft, aber die Uhr läuft weiter. Tasten: <b>G</b> Gästebuch, <b>T</b> Telefon, <b>B</b> Klingel, <b>Esc</b> Pause.</div></div>
-        <div class="step" style="--i:6"><div class="ill">🎰</div><div class="tx">Zwischen den Schichten: <b>Relikt wählen</b> und im Kiosk einkaufen. Nach dem Run gibt's <b>Sterne</b> für den Hotel-Ausbau.</div></div>
-        <div class="step" style="--i:7"><div class="ill">🥚</div><div class="tx">Im Hotel sind über <b>130 Easter Eggs</b> versteckt: Geheimwörter, Dinge zum Antippen, seltene Gäste, besondere Daten … Jedes bringt einen Stern.</div></div>
+      <div class="howto">${[
+        [key(204), "<b>Abgabe:</b> Gäste mit erhobenem Schlüssel gehen raus. Zieh den Schlüssel an den <b>Haken mit derselben Nummer</b>."],
+        [F.render(f1, 0, {}), "<b>Rückgabe:</b> Wer seinen Schlüssel zurückwill, hat ihn vorher bei dir <b>abgegeben</b>. Zieh ihn <b>vom Brett zum Gast</b>. Antippen geht auch: erst Schlüssel, dann Ziel."],
+        ['✏️', "<b>Gesichter merken:</b> Wer seinen Schlüssel zurückwill, nennt weder Zimmer noch Namen – nur das Gesicht zählt. Bei der <b>ersten Abgabe</b> eines Gastes: <b>✏️ Skizze</b> antippen, dann <b>steht die Zeit still</b>, während du zeichnest. Die Skizze hängt danach am Haken."],
+        [F.render(f2, 3, {}), "<b>Jeder Gast ist ein Timer.</b> Er wird langsam wütender, läuft aber nie weg. Nach gut einer Minute explodiert er: <b>−1 Nerv</b> ☕."],
+        ['⚡', "<b>Punkte = 1000 ÷ Wartezeit.</b> Die ersten Sekunden zählen fast alles. Bedienungen bis 5 s bauen die <b>Kette</b> auf: BLITZ, FLOTT, OK, ZÄH."],
+        [F.render(f3, 5, {}), "<b>Fehlgriff:</b> falscher Schlüssel = −1 Nerv, und der Gast kommt reklamieren. Bei 0 Nerven bist du gekündigt."],
+        ['📖', "Das <b>Gästebuch</b> kennt Namen und Zimmer, aber keine Gesichter. Tasten: <b>G</b> Gästebuch, <b>S</b> Skizze, <b>T</b> Telefon, <b>B</b> Klingel, <b>Esc</b> Pause."],
+        ['🎰', "Zwischen den Schichten: <b>Relikt wählen</b> und im Kiosk einkaufen. Nach dem Run gibt\u2019s <b>Sterne</b> für den Hotel-Ausbau."],
+        ['🥚', "Im Hotel sind über <b>130 Easter Eggs</b> versteckt: Geheimwörter, Dinge zum Antippen, seltene Gäste, besondere Daten … Jedes bringt einen Stern."],
+      ].map(([ill, tx], i) => `<div class="step" style="--i:${i}"><div class="ill">${ill}</div><div class="tx">${K.T(tx)}</div></div>`).join('')}
       </div>
       <div class="formula">P = ⌊ B · m<sub>S</sub> · m<sub>K</sub> · m<sub>R</sub> ÷ max(x, 1 s) ⌋</div>
       <button class="btn" data-act="back">Verstanden</button>`);
@@ -185,6 +188,7 @@
         <div class="kicker">Optionen</div>
         <h2>Einstellungen</h2>
         <div class="panel">
+          <div class="opt"><span>Sprache · Language</span><span class="langsw inline"><button data-act="lang" data-l="de" class="${K.i18n.lang === 'de' ? 'on' : ''}">DE</button><button data-act="lang" data-l="en" class="${K.i18n.lang === 'en' ? 'on' : ''}">EN</button></span></div>
           <div class="opt"><span>Effekte</span><input type="range" min="0" max="1" step="0.05" value="${o.sfx}" data-opt="sfx"></div>
           <div class="opt"><span>Lounge-Musik</span><input type="range" min="0" max="1" step="0.05" value="${o.music}" data-opt="music"></div>
           <div class="opt"><span>Wackeln</span><label class="toggle"><input type="checkbox" data-opt="shake" ${o.shake ? 'checked' : ''}><span class="sw"></span></label></div>
@@ -209,6 +213,7 @@
     });
     const leave = () => { if (armed) K.eggs.found('m_wipe'); back(); };
     bind(el, {
+      lang: (bt) => { K.i18n.set(bt.dataset.l); render(); },
       back: leave,
       tut: () => { SV.data.tutorialDone = false; SV.save(); app.applyOptions(); render(); },
       wipe: () => {
@@ -450,7 +455,7 @@
       <p>Die Gäste warten. Sie warten nicht gern.</p>
       ${G.run.relics.length ? `<div class="myrelics">${G.run.relics.map((id) => { const r = D.relic(id); return `<div class="ric ${r.rarity === 'rare' ? 'rare' : ''}" title="${U.esc(r.name + ': ' + r.desc)}">${r.icon}</div>`; }).join('')}</div>` : ''}
       <div class="bests"><span class="chip">Seed ${G.seed.toString(36).toUpperCase()}</span>${G.o.daily ? '<span class="chip">Tages-Seed</span>' : ''}<span class="chip">${G.char.name}</span><span class="chip">${G.hotel.name}</span></div>
-      <button class="btn big" data-act="resume">Weiter <span class="kbd">Esc</span></button>
+      <button class="btn big" data-act="resume">Weiterspielen <span class="kbd">Esc</span></button>
       <div class="row"><button class="btn ghost small" data-act="eggs">🥚 ${K.eggs.count()}/${K.eggs.E.length}</button><button class="btn ghost small" data-act="howto">So geht's</button><button class="btn ghost small" data-act="options">Optionen</button><button class="btn ghost small" data-act="quit">Kündigen</button></div>
       <div class="tapnote">Psst … hier kann man auch Wörter tippen.</div>`);
     bind(el, {
@@ -469,7 +474,7 @@
     const G = app.game, run = G.run;
     const z = D.zeugnis(run.stats, run);
     const salut = { portier: 'Sehr geehrter Nachtportier', praktikantin: 'Sehr geehrte Praktikantin', croupier: 'Sehr geehrter Ex-Croupier', archivarin: 'Sehr geehrte Archivarin' }[G.char.id];
-    const date = new Date().toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
+    const date = new Date().toLocaleDateString(K.i18n.lang === 'en' ? 'en-GB' : 'de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
     const el = show('solid over', `
       <div class="letter">
         <div class="head"><div class="h">Grand Hotel Keyle</div><small>Direktion · ${date}</small></div>
@@ -477,7 +482,7 @@
         <p>${salut},</p>
         <p>${z.lines.map(U.esc).join(' ')}</p>
         <div class="sig"><span>Hochachtungsvoll<br>Die Direktion</span><span class="scr">H. Bünzli</span></div>
-        <div class="grade"><small>NOTE</small>${String(z.grade).replace('.', ',')}</div>
+        <div class="grade"><small>NOTE</small>${K.i18n.lang === 'en' ? String(z.grade) : String(z.grade).replace('.', ',')}</div>
         <div class="fired">GEKÜNDIGT</div>
       </div>
       <div class="statline">
@@ -515,7 +520,7 @@
       }).join('');
       const s = sel && Eg.BY[sel];
       const detail = s ? (Eg.isFound(s.id)
-        ? `<div class="edetail got"><div class="ei">${s.icon}</div><div><div class="en">${U.esc(s.name)}</div><div class="ed">${U.esc(s.desc)}</div><div class="edate">gefunden am ${new Date(K.save.data.eggs[s.id]).toLocaleDateString('de-CH')}</div></div></div>`
+        ? `<div class="edetail got"><div class="ei">${s.icon}</div><div><div class="en">${U.esc(s.name)}</div><div class="ed">${U.esc(s.desc)}</div><div class="edate">gefunden am ${new Date(K.save.data.eggs[s.id]).toLocaleDateString(K.i18n.lang === 'en' ? 'en-GB' : 'de-CH')}</div></div></div>`
         : `<div class="edetail"><div class="ei">🥚</div><div><div class="en">???</div><div class="ed">Hinweis: ${U.esc(s.hint)}</div></div></div>`)
         : `<div class="edetail"><div class="ei">🔍</div><div><div class="en">Tippe ein Ei an</div><div class="ed">Gefundene Eier zeigen, was sie sind. Die anderen verraten einen Hinweis.</div></div></div>`;
       el.innerHTML = `
